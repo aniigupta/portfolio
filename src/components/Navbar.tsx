@@ -100,7 +100,7 @@ export default function Navbar() {
             <span className="relative block h-8 w-8 shrink-0">
               <span className="absolute inset-0 overflow-hidden rounded-full ring-1 ring-black/10">
                 <Image
-                  src="/profile.png"
+                  src="/profile-photo.png"
                   alt="Aniket Gupta"
                   fill
                   className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-110"

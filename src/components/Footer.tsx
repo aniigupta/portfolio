@@ -15,7 +15,7 @@ export default function Footer() {
         <div className="flex flex-col items-center gap-8 md:flex-row md:items-center md:justify-between">
           <div className="flex items-center gap-3">
             <span className="relative block h-9 w-9 overflow-hidden rounded-full ring-1 ring-black/10">
-              <Image src="/profile.png" alt="Aniket Gupta" fill sizes="36px" className="object-cover object-top" />
+              <Image src="/profile-photo.png" alt="Aniket Gupta" fill sizes="36px" className="object-cover object-top" />
             </span>
             <span className="caption-strong text-[#1d1d1f]">Aniket Kumar Gupta</span>
           </div>

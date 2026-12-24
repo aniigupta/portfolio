@@ -15,7 +15,7 @@ type Experience = {
   period: string;
   tags: string[];
   points: string[];
-  shipped?: { name: string; summary: string; link?: string }[];
+  shipped?: { products: { name: string; link?: string }[]; summary: string }[];
 };
 
 export default function AboutSection() {
@@ -36,22 +36,18 @@ export default function AboutSection() {
       ],
       shipped: [
         {
-          name: "IMS SaaS Platform",
-          summary: "Inventory tracking, RBAC, analytics dashboards, order workflows and billing, on Next.js and PostgreSQL - built for high-concurrency order management.",
-          link: "https://ims-azure-psi.vercel.app/"
+          products: [{ name: "IMS SaaS Platform", link: "https://ims-azure-psi.vercel.app/" }],
+          summary: "Inventory tracking, RBAC, analytics dashboards, order workflows and billing, on Next.js and PostgreSQL - built for high-concurrency order management."
         },
         {
-          name: "Servitium CRM",
-          summary: "Enterprise service CRM in Angular and Node.js for complex customer lifecycles and field operations, implemented pixel-perfect from Figma.",
-          link: "https://servitiumcrm.com/"
+          products: [
+            { name: "Servitium CRM", link: "https://servitiumcrm.com/" },
+            { name: "Ops Suite Global", link: "https://opssuite.global/" }
+          ],
+          summary: "Product websites for a field service CRM and a facility operations platform, built from Figma designs with Next.js and Tailwind CSS. Servitium's content runs on Strapi CMS and PostgreSQL."
         },
         {
-          name: "Ops Suite Global",
-          summary: "Scalable operations suite on Next.js and Docker, built around modular micro-frontends with reliable Railway deployments.",
-          link: "https://opssuite.global/"
-        },
-        {
-          name: "Anarish IoT",
+          products: [{ name: "Anarish IoT" }],
           summary: "Android app for controlling and servicing home appliances: Bluetooth LE control field-tested on real kitchen chimneys, QR code registration, schedules, geofence automation, and Alexa and Google Home linking. In beta testing, and submitted to Google Play for review."
         }
       ]
@@ -177,23 +173,28 @@ export default function AboutSection() {
                     <div className="mb-7 rounded-[11px] bg-[#f5f5f7] p-5">
                       <h4 className="caption-strong mb-4 text-[#1d1d1f]">Company products I work on</h4>
                       <ul className="space-y-4">
-                        {job.shipped.map((product) => (
-                          <li key={product.name}>
-                            {product.link ? (
-                              <a
-                                href={product.link}
-                                target="_blank"
-                                rel="noreferrer"
-                                aria-label={`View the live ${product.name} project`}
-                                className="caption-strong inline-flex items-center gap-1 text-[#0066cc] transition-opacity hover:opacity-75"
-                              >
-                                {product.name}
-                                <ArrowUpRight className="h-3.5 w-3.5" />
-                              </a>
-                            ) : (
-                              <span className="caption-strong text-[#1d1d1f]">{product.name}</span>
-                            )}
-                            <p className="caption mt-1 text-[#333333]">{product.summary}</p>
+                        {job.shipped.map(({ products, summary }) => (
+                          <li key={products[0].name}>
+                            <div className="flex flex-wrap gap-x-5 gap-y-1">
+                              {products.map(({ name, link }) =>
+                                link ? (
+                                  <a
+                                    key={name}
+                                    href={link}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    aria-label={`View the live ${name} project`}
+                                    className="caption-strong inline-flex items-center gap-1 text-[#0066cc] transition-opacity hover:opacity-75"
+                                  >
+                                    {name}
+                                    <ArrowUpRight className="h-3.5 w-3.5" />
+                                  </a>
+                                ) : (
+                                  <span key={name} className="caption-strong text-[#1d1d1f]">{name}</span>
+                                )
+                              )}
+                            </div>
+                            <p className="caption mt-1 text-[#333333]">{summary}</p>
                           </li>
                         ))}
                       </ul>
@@ -229,7 +230,7 @@ export default function AboutSection() {
                     transition={{ duration: 1.1, ease: easeEditorial }}
                   >
                     <Image
-                      src="/profile.png"
+                      src="/profile-photo.png"
                       alt="Aniket Gupta"
                       fill
                       sizes="112px"
