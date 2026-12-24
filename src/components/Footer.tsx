@@ -38,7 +38,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-10 border-t border-[#e0e0e0] pt-6">
-          <p className="fine-print text-center text-[#7a7a7a] md:text-left">
+          <p className="fine-print text-center text-[#6e6e73] md:text-left">
             Copyright © {new Date().getFullYear()} Aniket Kumar Gupta. Built with{" "}
             <span className="heartbeat" role="img" aria-label="love">
               ❤️

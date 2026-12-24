@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
+import { escapeHtml } from '../../../lib/escapeHtml';
+import { SITE_URL } from '../../../lib/site';
 
 function parseUserAgent(ua: string) {
   const lower = ua.toLowerCase();
@@ -38,11 +40,19 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'Invalid or empty JSON body' }, { status: 400 });
     }
 
-    const { name, email, workType, message, referrer, screenSize, timezone, language, duration } = data || {};
+    const { referrer, screenSize, timezone, language, duration } = data || {};
+    const text = (value: unknown, max: number) => (typeof value === 'string' ? value.trim().slice(0, max) : '');
+    const name = text(data?.name, 100);
+    const email = text(data?.email, 200);
+    const workType = text(data?.workType, 100);
+    const message = text(data?.message, 5000);
 
     // Validate inputs
     if (!name || !email || !message) {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
+    }
+    if (!/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(email)) {
+      return NextResponse.json({ error: 'Please enter a valid email address' }, { status: 400 });
     }
 
     // Validate SMTP Env values first
@@ -83,6 +93,7 @@ export async function POST(req: Request) {
     const mailOptions = {
       from: process.env.SMTP_USER,
       to: 'aniiigupta23@gmail.com',
+      replyTo: email,
       subject: `[Portfolio Contact] ${workType}: ${name}`,
       text: `
         New Message from Portfolio Contact Form:
@@ -130,19 +141,19 @@ export async function POST(req: Request) {
                 <table style="width: 100%; border-collapse: collapse;">
                   <tr>
                     <td style="padding: 6px 0; font-size: 13px; font-weight: 600; color: #94a3b8; width: 100px; text-transform: uppercase; letter-spacing: 0.5px;">Sender</td>
-                    <td style="padding: 6px 0; font-size: 14px; font-weight: 700; color: #e2e8f0;">${name}</td>
+                    <td style="padding: 6px 0; font-size: 14px; font-weight: 700; color: #e2e8f0;">${escapeHtml(name)}</td>
                   </tr>
                   <tr>
                     <td style="padding: 6px 0; font-size: 13px; font-weight: 600; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px;">Email</td>
                     <td style="padding: 6px 0; font-size: 14px; font-weight: 600; color: #38bdf8;">
-                      <a href="mailto:${email}" style="color: #38bdf8; text-decoration: none; border-bottom: 1px dashed rgba(56, 189, 248, 0.4);">${email}</a>
+                      <a href="mailto:${escapeHtml(email)}" style="color: #38bdf8; text-decoration: none; border-bottom: 1px dashed rgba(56, 189, 248, 0.4);">${escapeHtml(email)}</a>
                     </td>
                   </tr>
                   <tr>
                     <td style="padding: 6px 0; font-size: 13px; font-weight: 600; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px;">Category</td>
                     <td style="padding: 6px 0; font-size: 13px; font-weight: 700;">
                       <span style="background: rgba(236, 72, 153, 0.15); border: 1px solid rgba(236, 72, 153, 0.3); color: #f472b6; padding: 4px 10px; border-radius: 6px; font-family: monospace;">
-                        ${workType}
+                        ${escapeHtml(workType)}
                       </span>
                     </td>
                   </tr>
@@ -169,7 +180,7 @@ export async function POST(req: Request) {
                 </table>
                 <!-- Terminal Content -->
                 <div style="padding: 16px 20px;">
-                  <p style="white-space: pre-wrap; margin: 0; font-size: 13px; line-height: 1.7; color: #cbd5e1; font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;">${message}</p>
+                  <p style="white-space: pre-wrap; margin: 0; font-size: 13px; line-height: 1.7; color: #cbd5e1; font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;">${escapeHtml(message)}</p>
                 </div>
               </div>
 
@@ -197,15 +208,15 @@ export async function POST(req: Request) {
                   </tr>
                   <tr>
                     <td style="padding: 6px 0; font-weight: 600; color: #94a3b8;">Referrer Source:</td>
-                    <td style="padding: 6px 0; font-family: monospace; font-size: 12px; color: #38bdf8; word-break: break-all;">${safeReferrer}</td>
+                    <td style="padding: 6px 0; font-family: monospace; font-size: 12px; color: #38bdf8; word-break: break-all;">${escapeHtml(safeReferrer)}</td>
                   </tr>
                   <tr>
                     <td style="padding: 6px 0; font-weight: 600; color: #94a3b8;">Locale & Lang:</td>
-                    <td style="padding: 6px 0; color: #cbd5e1;">${safeLanguage} (${safeTimezone})</td>
+                    <td style="padding: 6px 0; color: #cbd5e1;">${escapeHtml(safeLanguage)} (${escapeHtml(safeTimezone)})</td>
                   </tr>
                   <tr>
                     <td style="padding: 6px 0; font-weight: 600; color: #94a3b8;">Screen Layout:</td>
-                    <td style="padding: 6px 0; color: #cbd5e1;">${safeScreenSize}</td>
+                    <td style="padding: 6px 0; color: #cbd5e1;">${escapeHtml(safeScreenSize)}</td>
                   </tr>
                 </table>
               </div>
@@ -214,7 +225,7 @@ export async function POST(req: Request) {
             <!-- Footer -->
             <div style="background: #08041a; border-top: 1px solid rgba(139, 92, 246, 0.15); padding: 20px; text-align: center;">
               <p style="margin: 0; font-size: 11px; color: #64748b; letter-spacing: 0.5px;">
-                Generated by <a href="https://aniket-portfolio.vercel.app" style="color: #a78bfa; text-decoration: none; font-weight: 600;">Aniket's Portfolio Bot</a>
+                Generated by <a href="${SITE_URL}" style="color: #a78bfa; text-decoration: none; font-weight: 600;">Aniket's Portfolio Bot</a>
               </p>
             </div>
           </div>

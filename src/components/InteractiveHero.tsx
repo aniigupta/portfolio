@@ -28,10 +28,10 @@ type Capability = {
 
 const TONE_CLASS: Record<NonNullable<Token["tone"]>, string> = {
   keyword: "text-[#0066cc]",
-  string: "text-[#008a3e]",
+  string: "text-[#007a36]",
   fn: "text-[#1d1d1f] font-semibold",
-  comment: "text-[#7a7a7a]",
-  punct: "text-[#7a7a7a]",
+  comment: "text-[#6e6e73]",
+  punct: "text-[#6e6e73]",
   prop: "text-[#333333]",
 };
 
@@ -39,22 +39,23 @@ const CAPABILITIES: Capability[] = [
   {
     id: "architecture",
     label: "Architecture",
-    caption: "Modular route handlers, typed boundaries, zero technical debt.",
+    caption: "Tenant-scoped queries behind typed route handlers.",
     file: "app/api/orders/route.ts",
     lines: [
-      [{ text: "// Typed edge handler, cached at the boundary", tone: "comment" }],
-      [
-        { text: "export const ", tone: "keyword" },
-        { text: "runtime " },
-        { text: "= ", tone: "punct" },
-        { text: "\"edge\"", tone: "string" },
-      ],
-      [],
+      [{ text: "// Every query is scoped to the signed-in tenant", tone: "comment" }],
       [
         { text: "export async function ", tone: "keyword" },
         { text: "GET", tone: "fn" },
         { text: "(req: Request) {", tone: "punct" },
       ],
+      [
+        { text: "  const ", tone: "keyword" },
+        { text: "tenantId " },
+        { text: "= await ", tone: "keyword" },
+        { text: "requireTenant", tone: "fn" },
+        { text: "(req)", tone: "punct" },
+      ],
+      [],
       [
         { text: "  const ", tone: "keyword" },
         { text: "orders " },
@@ -86,8 +87,8 @@ const CAPABILITIES: Capability[] = [
   },
   {
     id: "ai",
-    label: "AI Pipelines",
-    caption: "LLM extraction over unstructured data at ~90% accuracy.",
+    label: "AI",
+    caption: "LLM extraction from unstructured articles at about 90% accuracy.",
     file: "lib/extract.py",
     lines: [
       [{ text: "# Structured insight extraction from raw articles", tone: "comment" }],
@@ -128,7 +129,7 @@ const CAPABILITIES: Capability[] = [
       [
         { text: "    return ", tone: "keyword" },
         { text: "Insight." },
-        { text: "validate", tone: "fn" },
+        { text: "model_validate", tone: "fn" },
         { text: "(result)", tone: "punct" },
       ],
     ],
@@ -136,7 +137,7 @@ const CAPABILITIES: Capability[] = [
   {
     id: "performance",
     label: "Performance",
-    caption: "Sub-second LCP through ruthless payload discipline.",
+    caption: "Load what the first screen needs, defer the rest.",
     file: "app/page.tsx",
     lines: [
       [{ text: "// Ship only what the first paint actually needs", tone: "comment" }],
@@ -168,16 +169,14 @@ const CAPABILITIES: Capability[] = [
       ],
       [{ text: "  priority", tone: "prop" }],
       [{ text: "/>", tone: "punct" }],
-      [],
-      [{ text: "// LCP 1.2s · INP 80ms · CLS 0.01", tone: "comment" }],
     ],
   },
 ];
 
-const HEADLINE = ["Building", "intelligent", "digital", "products."];
+const HEADLINE = ["I", "build", "AI", "products", "end", "to", "end."];
 
 export default function InteractiveHero() {
-  const [activeTab, setActiveTab] = useState(CAPABILITIES[0].id);
+  const [activeTab, setActiveTab] = useState("ai");
   const active = CAPABILITIES.find((cap) => cap.id === activeTab) ?? CAPABILITIES[0];
 
   const prefersReducedMotion = useReducedMotion();
@@ -228,19 +227,17 @@ export default function InteractiveHero() {
               >
                 {word}
               </motion.span>
-              {i < HEADLINE.length - 1 && <span className="inline-block w-[0.25em]" />}
+              {i < HEADLINE.length - 1 && <span className="inline-block w-[0.25em]">&nbsp;</span>}
             </span>
           ))}
         </h1>
 
-        <motion.p
-          className="lead mb-9 max-w-2xl text-balance text-[#1d1d1f]"
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ ...springSoft, delay: INTRO + 0.42 }}
-        >
-          Full stack engineering for high-performance web applications and AI-integrated systems.
-        </motion.p>
+        {/* Not animated: this is the largest element on mobile, so fading it in
+            delays Largest Contentful Paint until the JavaScript has loaded. */}
+        <p className="lead mb-9 max-w-2xl text-balance text-[#1d1d1f]">
+          Full stack engineer working in Python, FastAPI and React. I built an LLM pipeline that monitors 10,000+
+          articles across all 50 US states.
+        </p>
 
         <motion.div
           className="mb-16 flex flex-wrap items-center justify-center gap-4"
@@ -250,7 +247,7 @@ export default function InteractiveHero() {
         >
           <Magnetic strength={0.4} max={12}>
             <motion.a href="#projects" className="btn-primary" whileTap={{ scale: 0.95 }} transition={springSnappy}>
-              View case studies
+              View projects
             </motion.a>
           </Magnetic>
           <Magnetic strength={0.4} max={12}>
@@ -294,7 +291,7 @@ export default function InteractiveHero() {
                 whileTap={{ scale: 0.95 }}
                 transition={springSnappy}
                 className={`relative rounded-full px-4 py-2 text-[14px] tracking-[-0.224px] transition-colors duration-200 ${
-                  activeTab === cap.id ? "text-[#1d1d1f]" : "text-[#7a7a7a]"
+                  activeTab === cap.id ? "text-[#1d1d1f]" : "text-[#6e6e73]"
                 }`}
               >
                 {activeTab === cap.id && (
@@ -308,7 +305,7 @@ export default function InteractiveHero() {
                 <span className="relative z-10">{cap.label}</span>
               </motion.button>
             ))}
-            <span className="ml-auto hidden pr-3 font-mono text-[12px] text-[#7a7a7a] sm:block">{active.file}</span>
+            <span className="ml-auto hidden pr-3 font-mono text-[12px] text-[#6e6e73] sm:block">{active.file}</span>
           </div>
 
           <div className="relative min-h-[268px] bg-[#fafafc] px-5 py-5 sm:px-7 sm:py-6">
@@ -368,7 +365,7 @@ export default function InteractiveHero() {
         >
           {[
             { Icon: Github, href: "https://github.com/aniigupta", label: "GitHub Profile", external: true },
-            { Icon: Linkedin, href: "https://www.linkedin.com/in/aniket-gupta-564758226/", label: "LinkedIn Profile", external: true },
+            { Icon: Linkedin, href: "https://www.linkedin.com/in/aniketgupta1823/", label: "LinkedIn Profile", external: true },
             { Icon: Mail, href: "mailto:aniiigupta23@gmail.com", label: "Email Me", external: false },
           ].map(({ Icon, href, label, external }) => (
             <Magnetic key={label} strength={0.45} max={9}>

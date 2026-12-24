@@ -61,11 +61,11 @@ export default function GithubActivityUI({ userData, repos }: { userData: Github
             <div className="grid grid-cols-2 gap-4">
               <div className="rounded-[11px] bg-[#f5f5f7] p-4 text-center">
                 <span className="display-md block text-[#1d1d1f]">{userData.public_repos}</span>
-                <span className="caption text-[#7a7a7a]">Repositories</span>
+                <span className="caption text-[#6e6e73]">Repositories</span>
               </div>
               <div className="rounded-[11px] bg-[#f5f5f7] p-4 text-center">
                 <span className="display-md block text-[#1d1d1f]">{userData.followers}</span>
-                <span className="caption text-[#7a7a7a]">Followers</span>
+                <span className="caption text-[#6e6e73]">Followers</span>
               </div>
             </div>
           </motion.div>
@@ -78,14 +78,14 @@ export default function GithubActivityUI({ userData, repos }: { userData: Github
                 <a key={repo.id} href={repo.html_url} target="_blank" rel="noreferrer" className="surface-card block p-5">
                   <div className="mb-3 flex items-start justify-between">
                     <h4 className="caption-strong truncate pr-4 text-[#1d1d1f]">{repo.name}</h4>
-                    <GitFork className="h-4 w-4 shrink-0 text-[#7a7a7a]" />
+                    <GitFork className="h-4 w-4 shrink-0 text-[#6e6e73]" />
                   </div>
                   <p className="caption mb-4 line-clamp-2 min-h-[40px] text-[#333333]">
                     {repo.description || "No description provided."}
                   </p>
                   <div className="flex items-center justify-between">
                     <span className="fine-print text-[#0066cc]">{repo.language || "Markdown"}</span>
-                    <div className="flex items-center gap-3 text-[#7a7a7a]">
+                    <div className="flex items-center gap-3 text-[#6e6e73]">
                       <span className="fine-print flex items-center gap-1">
                         <Star className="h-3 w-3" /> {repo.stargazers_count}
                       </span>

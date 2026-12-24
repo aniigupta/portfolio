@@ -230,7 +230,7 @@ export default function VirtualPet() {
                   e.stopPropagation();
                   setShowBubble(false);
                 }}
-                className="ml-1 text-[#7a7a7a] hover:text-[#1d1d1f]"
+                className="ml-1 text-[#6e6e73] hover:text-[#1d1d1f]"
               >
                 ×
               </button>
@@ -268,7 +268,7 @@ export default function VirtualPet() {
               type="button"
               title="Change pet avatar"
               onClick={cycleAvatar}
-              className="p-0.5 text-[#7a7a7a] hover:text-[#0066cc] transition-colors"
+              className="p-0.5 text-[#6e6e73] hover:text-[#0066cc] transition-colors"
             >
               <Smile className="h-3 w-3" />
             </button>
@@ -279,7 +279,7 @@ export default function VirtualPet() {
                 type="button"
                 title={isDocked ? "Follow cursor" : "Dock to corner"}
                 onClick={toggleDock}
-                className="p-0.5 text-[#7a7a7a] hover:text-[#0066cc] transition-colors"
+                className="p-0.5 text-[#6e6e73] hover:text-[#0066cc] transition-colors"
               >
                 {isDocked ? <PinOff className="h-3 w-3" /> : <Pin className="h-3 w-3" />}
               </button>
@@ -293,7 +293,7 @@ export default function VirtualPet() {
                 e.stopPropagation();
                 setIsMinimized(true);
               }}
-              className="p-0.5 text-[#7a7a7a] hover:text-[#1d1d1f] transition-colors"
+              className="p-0.5 text-[#6e6e73] hover:text-[#1d1d1f] transition-colors"
             >
               <EyeOff className="h-3 w-3" />
             </button>

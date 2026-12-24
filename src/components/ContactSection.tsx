@@ -168,7 +168,7 @@ export default function ContactSection() {
           <span className="eyebrow mb-3">Get in touch</span>
           <RevealHeading text="Let's connect." className="display-lg mb-4 text-[#1d1d1f]" />
           <p className="lead mx-auto max-w-2xl text-[#333333]">
-            Have a project in mind, need a full-stack architect, or just want to talk shop?
+            Have a project in mind, hiring an AI or full stack engineer, or just want to talk shop?
           </p>
         </motion.div>
 
@@ -191,7 +191,7 @@ export default function ContactSection() {
                   </div>
                   <div>
                     <h3 className="caption-strong text-[#1d1d1f]">Book a call</h3>
-                    <p className="caption mt-1 text-[#7a7a7a]">Schedule a 15-min discovery call</p>
+                    <p className="caption mt-1 text-[#6e6e73]">Schedule a 15-min discovery call</p>
                   </div>
                 </div>
                 <span className="text-link caption-strong">→</span>
@@ -207,7 +207,7 @@ export default function ContactSection() {
                   </div>
                   <div>
                     <h3 className="caption-strong text-[#1d1d1f]">Hire me</h3>
-                    <p className="caption mt-1 text-[#7a7a7a]">Full-time / contract opportunities</p>
+                    <p className="caption mt-1 text-[#6e6e73]">Full-time / contract opportunities</p>
                   </div>
                 </div>
                 <span className="text-link caption-strong">→</span>
@@ -218,7 +218,7 @@ export default function ContactSection() {
                   <Mail className="h-5 w-5" />
                 </div>
                 <div>
-                  <span className="caption block text-[#7a7a7a]">Direct email</span>
+                  <span className="caption block text-[#6e6e73]">Direct email</span>
                   <span className="caption-strong text-[#1d1d1f]">aniiigupta23@gmail.com</span>
                 </div>
               </div>
@@ -228,7 +228,7 @@ export default function ContactSection() {
                   <Phone className="h-5 w-5" />
                 </div>
                 <div>
-                  <span className="caption block text-[#7a7a7a]">Phone</span>
+                  <span className="caption block text-[#6e6e73]">Phone</span>
                   <span className="caption-strong text-[#1d1d1f]">+91 80762 06264</span>
                 </div>
               </a>
@@ -238,7 +238,7 @@ export default function ContactSection() {
                   <MapPin className="h-5 w-5" />
                 </div>
                 <div>
-                  <span className="caption block text-[#7a7a7a]">Location</span>
+                  <span className="caption block text-[#6e6e73]">Location</span>
                   <span className="caption-strong text-[#1d1d1f]">Delhi / NCR, India</span>
                 </div>
               </div>
@@ -246,7 +246,7 @@ export default function ContactSection() {
               <div className="flex gap-2 pt-2">
                 {[
                   { Icon: Github, href: "https://github.com/aniigupta", label: "GitHub Profile" },
-                  { Icon: Linkedin, href: "https://www.linkedin.com/in/aniket-gupta-564758226/", label: "LinkedIn Profile" },
+                  { Icon: Linkedin, href: "https://www.linkedin.com/in/aniketgupta1823/", label: "LinkedIn Profile" },
                   { Icon: Mail, href: "mailto:aniiigupta23@gmail.com", label: "Send Email" }
                 ].map(({ Icon, href, label }) => (
                   <Magnetic key={label} strength={0.45} max={9}>
@@ -280,7 +280,7 @@ export default function ContactSection() {
                 <div className="space-y-2">
                   <label htmlFor="name" className="caption-strong ml-1 block text-[#1d1d1f]">Name</label>
                   <div className="relative">
-                    <Users className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7a7a7a]" />
+                    <Users className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6e6e73]" />
                     <input
                       required
                       id="name"
@@ -295,7 +295,7 @@ export default function ContactSection() {
                 <div className="space-y-2">
                   <label htmlFor="email" className="caption-strong ml-1 block text-[#1d1d1f]">Email</label>
                   <div className="relative">
-                    <Mail className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7a7a7a]" />
+                    <Mail className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6e6e73]" />
                     <input
                       required
                       id="email"
@@ -324,10 +324,10 @@ export default function ContactSection() {
                       isOpen ? "border-[#0071e3] shadow-[0_0_0_3px_rgba(0,113,227,0.18)]" : ""
                     }`}
                   >
-                    <span className={selectedSubject ? "text-[#1d1d1f]" : "text-[#7a7a7a]"}>
+                    <span className={selectedSubject ? "text-[#1d1d1f]" : "text-[#6e6e73]"}>
                       {selectedSubject || "Select a subject"}
                     </span>
-                    <ChevronDown className={`h-5 w-5 text-[#7a7a7a] transition-transform duration-300 ${isOpen ? "rotate-180 text-[#0066cc]" : ""}`} />
+                    <ChevronDown className={`h-5 w-5 text-[#6e6e73] transition-transform duration-300 ${isOpen ? "rotate-180 text-[#0066cc]" : ""}`} />
                   </button>
 
                   <AnimatePresence>
@@ -438,13 +438,13 @@ export default function ContactSection() {
               <h4 className="caption-strong text-[#1d1d1f]">
                 {toast.type === "success" ? "Message sent" : "Error sending message"}
               </h4>
-              <p className="fine-print mt-0.5 leading-relaxed text-[#7a7a7a]">{toast.message}</p>
+              <p className="fine-print mt-0.5 leading-relaxed text-[#6e6e73]">{toast.message}</p>
             </div>
             <button
               type="button"
               onClick={() => setToast(null)}
               aria-label="Dismiss notification"
-              className="rounded-full p-1 text-[#7a7a7a] transition-colors hover:text-[#1d1d1f]"
+              className="rounded-full p-1 text-[#6e6e73] transition-colors hover:text-[#1d1d1f]"
             >
               <X className="h-4 w-4" />
             </button>

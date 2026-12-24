@@ -70,6 +70,9 @@ export default function PageLoader() {
     };
   }, [isVisible]);
 
+  // Played earlier this session: remove it at once, without the exit animation.
+  if (alreadySeen && !dismissed) return null;
+
   return (
     <AnimatePresence>
       {isVisible && (

@@ -20,8 +20,8 @@ const getClientGreeting = (): Message[] => {
       {
         id: 1,
         text: savedName
-          ? `Hi ${savedName}! I'm Aniket's AI assistant. Want to know about his tech stack, experience, or latest projects?`
-          : "Hi! I'm Aniket's AI assistant. What is your name?",
+          ? `Hi ${savedName}! I'm Aniket's portfolio assistant. Want to know about his tech stack, experience, or latest projects?`
+          : "Hi! I'm Aniket's portfolio assistant. What is your name?",
         sender: "bot",
       },
     ];
@@ -90,15 +90,17 @@ export default function AIChatBot() {
         return;
       }
 
-      let botResponse = "I'm currently running in static mode, but Aniket specializes in Next.js, FastAPI, and building scalable full-stack applications. Would you like to shoot him an email to chat directly?";
+      let botResponse = "I only have a few set answers. Try asking about his experience, tech stack, projects or availability, or email aniiigupta23@gmail.com.";
 
       const lower = userMsg.text.toLowerCase();
-      if (lower.includes("experience") || lower.includes("work")) {
-        botResponse = "Aniket works as a Full Stack Developer at Anarish Innovations, and previously built a production FOIA AI extraction pipeline at Naarivo Creations!";
+      if (/\b(android|kotlin|iot|mobile)\b/.test(lower)) {
+        botResponse = "At Anarish he develops Anarish IoT, an Android app in Kotlin and Compose for controlling home appliances, including over Bluetooth. It is in beta testing. He also rebuilt the touch panel app for a kitchen chimney, which talks to the control board over UART.";
+      } else if (lower.includes("experience") || lower.includes("work")) {
+        botResponse = "Aniket works as a Full Stack Developer at Anarish Innovations, and previously built an LLM pipeline at Naarivo Creations that monitors 10,000+ articles across all 50 US states.";
       } else if (lower.includes("stack") || lower.includes("skills") || lower.includes("tech")) {
-        botResponse = "His core stack includes React/Next.js and Angular on the frontend, heavily paired with Node.js, Express, FastAPI, and PostgreSQL on the backend. He also builds LLM automation pipelines and RAG chatbots, and ships with Docker, Railway and Render.";
+        botResponse = "He works in Python and FastAPI, Node.js, PostgreSQL, React, Next.js and Angular. For AI he uses the OpenAI and Gemini APIs, LangGraph and LangChain. He builds Android apps in Kotlin, and he ships with Docker, Railway and Render.";
       } else if (lower.includes("project") || lower.includes("build")) {
-        botResponse = "He built AuraHRMS (a multi-module HRMS with RBAC and a RAG-based HR chatbot) and AtEats (a MERN food ordering platform with Stripe payments) end to end - see the Selected Work section. At Anarish he also shipped the IMS SaaS platform, Servitium CRM and Ops Suite Global, listed under Experience.";
+        botResponse = "He built AuraHRMS (an HR platform in FastAPI and Next.js with an AI policy assistant) and AtEats (a MERN food ordering platform with Stripe payments) end to end - see the Selected Work section. At Anarish he also shipped the IMS SaaS platform, Servitium CRM and Ops Suite Global, listed under Experience, and he develops its Android IoT and chimney panel apps in Kotlin.";
       } else if (lower.includes("hire") || lower.includes("contract") || lower.includes("freelance")) {
          botResponse = "He's currently open for new opportunities! You can book a 15-minute call using the button in the Contact Section, email aniiigupta23@gmail.com, or call +91 80762 06264.";
       }
@@ -115,7 +117,7 @@ export default function AIChatBot() {
         {!isOpen && (
           <motion.button
             type="button"
-            aria-label="Open AI chat assistant"
+            aria-label="Open chat assistant"
             className="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#0066cc] text-white lg:bottom-10 lg:right-10"
             onClick={() => setIsOpen(true)}
             initial={{ scale: 0, opacity: 0 }}
@@ -151,15 +153,15 @@ export default function AIChatBot() {
                   <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border-2 border-white bg-[#30d158]"></span>
                 </div>
                 <div>
-                  <h3 id="ai-chat-title" className="caption-strong text-[#1d1d1f]">Ask AI</h3>
-                  <p className="fine-print text-[#7a7a7a]">Online</p>
+                  <h3 id="ai-chat-title" className="caption-strong text-[#1d1d1f]">Ask about Aniket</h3>
+                  <p className="fine-print text-[#6e6e73]">Automated answers</p>
                 </div>
               </div>
               <motion.button
                 type="button"
-                aria-label="Close AI chat assistant"
+                aria-label="Close chat assistant"
                 onClick={() => setIsOpen(false)}
-                className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#7a7a7a] transition-colors hover:text-[#1d1d1f]"
+                className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#6e6e73] transition-colors hover:text-[#1d1d1f]"
                 whileTap={{ scale: 0.95 }}
                 transition={springSnappy}
               >
@@ -191,7 +193,7 @@ export default function AIChatBot() {
                         key={delay}
                         animate={{ y: [0, -4, 0] }}
                         transition={{ repeat: Infinity, duration: 0.6, delay }}
-                        className="h-1.5 w-1.5 rounded-full bg-[#7a7a7a]"
+                        className="h-1.5 w-1.5 rounded-full bg-[#6e6e73]"
                       />
                     ))}
                   </div>

@@ -24,10 +24,12 @@ export default function AboutSection() {
       title: "Full Stack Developer",
       company: "Anarish Innovations Pvt. Ltd.",
       period: "Feb 2026 - Present",
-      tags: ["Next.js", "Angular", "React.js", "Node.js", "PostgreSQL", "Strapi CMS", "Docker", "Railway", "Cloudinary", "Tailwind CSS"],
+      tags: ["Next.js", "Angular", "React.js", "Node.js", "PostgreSQL", "Kotlin", "Jetpack Compose", "Strapi CMS", "Docker", "Railway", "Cloudinary", "Tailwind CSS"],
       points: [
         "Engineered and deployed 6+ scalable full-stack web applications using Next.js, Angular, React.js, Node.js, and Tailwind CSS, delivering pixel-perfect UI from Figma designs with 30% fewer design-QA revision cycles.",
         "Built a comprehensive IMS SaaS platform covering inventory tracking, RBAC, analytics dashboards, order workflows, billing, and reporting - cutting manual stock-tracking effort by 40% for 50+ end users.",
+        "Developing Anarish IoT, an Android app in Kotlin and Compose for controlling home appliances, with Bluetooth LE control and 500+ unit tests. Submitted to Google Play for review.",
+        "Rebuilt a kitchen chimney's Android touch panel app in Kotlin and Compose, talking to the control board over UART, with MQTT remote control.",
         "Developing the backend for a Project Management System (PMS) with Node.js and PostgreSQL, designing REST APIs for task tracking, team collaboration, project timelines, and role-based permissions.",
         "Architected and optimized PostgreSQL schemas and integrated Strapi CMS for dynamic content management, reducing content-update turnaround by 35% and improving query performance by 25%.",
         "Containerized applications with Docker and managed Railway deployments, cutting deploy time from 45 to 10 minutes; integrated Cloudinary for secure media handling and CDN delivery, cutting asset load time by 40%.",
@@ -55,10 +57,10 @@ export default function AboutSection() {
       title: "Full Stack Developer (React.js + FastAPI)",
       company: "Naarivo Creations",
       period: "Oct 2025 - Jan 2026",
-      tags: ["React.js", "FastAPI", "Python", "Supabase", "Render", "LLMs"],
+      tags: ["Python", "FastAPI", "LLMs", "LangChain", "React.js", "Supabase", "Docker", "Render"],
       points: [
         "Independently built a production-grade FOIA automation system covering all 50 U.S. states and 3,000+ counties, monitoring 10,000+ articles for large-scale compliance tracking.",
-        "Integrated GPT-based LLM APIs for automated structured insight extraction from unstructured data, achieving ~90% extraction accuracy and cutting manual review time by 60%.",
+        "Integrated GPT-based LLM APIs for automated structured insight extraction from unstructured data, achieving about 90% extraction accuracy and cutting manual review time by 60%.",
         "Used Supabase as the primary database and auth provider; deployed on Render with zero-downtime workflows and 99.9% uptime.",
         "Developed scalable Python pipelines for article fetching and parsing, processing 500+ articles/day via RESTful APIs built with FastAPI."
       ]
@@ -88,9 +90,9 @@ export default function AboutSection() {
   );
 
   const principles = [
-    { icon: Cpu, title: "Architecture First", desc: "I prioritize scalable schemas and modular Next.js/React code to ensure rapid feature delivery without technical debt." },
-    { icon: Zap, title: "Performance Obsession", desc: "Obsessed with edge-caching, optimized asset delivery via Cloudinary, and minimizing database roundtrips." },
-    { icon: ShieldCheck, title: "AI Integration Workflows", desc: "Seamlessly hooking up LLM APIs to unstructured data pipelines to extract 90%+ accurate insights dynamically." }
+    { icon: Cpu, title: "Architecture First", desc: "I start with the database schema and API contracts, so features are quick to add later." },
+    { icon: Zap, title: "Fast by Default", desc: "I keep page weight low, serve media through Cloudinary, and cut unnecessary database round trips." },
+    { icon: ShieldCheck, title: "AI on Real Data", desc: "I connect LLMs to messy, unstructured sources. My article pipeline extracts structured data at about 90% accuracy." }
   ];
 
   return (
@@ -221,7 +223,7 @@ export default function AboutSection() {
                   >
                     <Image
                       src="/profile.png"
-                      alt="Aniket Gupta - Software Engineer and AI Specialist Official Photo"
+                      alt="Aniket Gupta"
                       fill
                       sizes="112px"
                       className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
@@ -229,7 +231,7 @@ export default function AboutSection() {
                   </motion.div>
                 </div>
                 <h3 className="tagline text-[#1d1d1f]">Aniket Gupta</h3>
-                <p className="caption mb-6 mt-1 text-[#7a7a7a]">Full Stack Developer</p>
+                <p className="caption mb-6 mt-1 text-[#6e6e73]">AI Full Stack Engineer</p>
                 <div className="flex gap-2.5">
                   <Magnetic strength={0.45} max={9}>
                     <motion.a
@@ -271,33 +273,28 @@ export default function AboutSection() {
                   <GraduationCap className="h-5 w-5" />
                 </div>
                 <div>
-                  <h3 className="caption-strong text-[#1d1d1f]">B.Tech in IIoT</h3>
-                  <p className="caption mt-1 text-[#7a7a7a]">USAR, Delhi · 2021 - 2025</p>
+                  <h3 className="caption-strong text-[#1d1d1f]">B.Tech, Industrial Internet of Things</h3>
+                  <p className="caption mt-1 text-[#6e6e73]">USAR, GGSIPU, Delhi · 2021 - 2025</p>
                 </div>
               </div>
 
               <div className="space-y-4">
                 <div className="flex items-end justify-between border-b border-[#f0f0f0] pb-4">
-                  <span className="caption text-[#7a7a7a]">CGPA</span>
+                  <span className="caption text-[#6e6e73]">CGPA</span>
                   <span className="display-md text-[#1d1d1f]">7.87</span>
                 </div>
 
-                <a
-                  href="https://leetcode.com/u/aniigupta/"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex items-center justify-between rounded-[11px] bg-[#f5f5f7] px-4 py-3.5 transition-colors hover:bg-[#ececef]"
-                >
+                <div className="flex items-center justify-between rounded-[11px] bg-[#f5f5f7] px-4 py-3.5">
                   <div className="flex items-center gap-3">
-                    <Terminal className="h-[18px] w-[18px] text-[#7a7a7a]" />
+                    <Terminal className="h-[18px] w-[18px] text-[#6e6e73]" />
                     <span className="caption text-[#1d1d1f]">LeetCode</span>
                   </div>
                   <span className="caption-strong text-[#1d1d1f]">200+ solved</span>
-                </a>
+                </div>
 
                 <div className="flex items-center justify-between rounded-[11px] bg-[#f5f5f7] px-4 py-3.5">
                   <div className="flex items-center gap-3">
-                    <Code2 className="h-[18px] w-[18px] text-[#7a7a7a]" />
+                    <Code2 className="h-[18px] w-[18px] text-[#6e6e73]" />
                     <span className="caption text-[#1d1d1f]">HackerRank 5-star</span>
                   </div>
                   <div className="flex gap-0.5 text-[#0066cc]">

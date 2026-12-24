@@ -10,38 +10,38 @@ export default function AIWorkflowsSection() {
     {
       icon: Terminal,
       title: "Prompt Engineering",
-      desc: "Designing high-fidelity context injection and multi-shot prompts to generate production-grade logic."
+      desc: "Writing prompts with the right context and examples, then checking the output against real cases."
     },
     {
       icon: Workflow,
       title: "Agentic Workflows",
-      desc: "Orchestrating AI agents (Cursor, Antigravity) for automated debugging and rapid implementation cycles."
+      desc: "Using Cursor and Antigravity agents for debugging and first drafts of features."
     },
     {
       icon: Cpu,
       title: "MCP & RAG",
-      desc: "Leveraging Model Context Protocol and RAG to bridge LLMs with local repos and deep documentation."
+      desc: "Connecting LLMs to local repos and documentation so answers are based on the real code."
     }
   ];
 
   const usageItems = [
-    { icon: Zap, label: "Rapid Prototyping", detail: "Shipping MVPs 3x faster using v0 and AI-assisted drafting." },
-    { icon: Bug, label: "Agentic Debugging", detail: "Self-healing code patterns and deep trace analysis with AI." },
-    { icon: Search, label: "Deep Research", detail: "Synthesizing complex library updates and trade-offs instantly." },
-    { icon: Layout, label: "UI Inspiration", detail: "Generating modern component structures and aesthetic patterns." },
-    { icon: FileText, label: "Auto-Docs", detail: "Production-ready READMEs and API docs generated from structure." },
-    { icon: Brain, label: "Design Validation", detail: "LLM-based schema audits and architectural brainstorming." }
+    { icon: Zap, label: "Rapid Prototyping", detail: "First versions of screens and features with v0." },
+    { icon: Bug, label: "Agentic Debugging", detail: "Reading stack traces and narrowing down causes." },
+    { icon: Search, label: "Deep Research", detail: "Comparing libraries and reading release notes." },
+    { icon: Layout, label: "UI Inspiration", detail: "Exploring layouts before building a component." },
+    { icon: FileText, label: "Auto-Docs", detail: "First drafts of READMEs and API docs." },
+    { icon: Brain, label: "Design Validation", detail: "A second opinion on schemas and architecture." }
   ];
 
   const tools = [
-    "Antigravity", "Gemini 1.5 Pro", "GPT-4o", "Grok-1", "CodeX", "MCP", "Stitch", "GitHub Copilot"
+    "Cursor", "Antigravity", "GitHub Copilot", "Codex", "Gemini", "GPT", "Grok", "v0", "Stitch", "MCP"
   ];
 
   const cycle = [
-    "Context Injection (MCP/RAG)",
-    "Agentic Iteration & Drafting",
-    "Automated Edge-Case Testing",
-    "Human-in-the-loop Validation"
+    "Gather context",
+    "Draft with an agent",
+    "Test edge cases",
+    "Review it myself"
   ];
 
   return (
@@ -54,13 +54,11 @@ export default function AIWorkflowsSection() {
           whileInView="visible"
           viewport={viewportOnce}
         >
-          <span className="eyebrow mb-3">Efficiency and velocity</span>
-          <RevealHeading text="Augmented engineering." className="display-lg mb-5 text-white" />
+          <span className="eyebrow mb-3">How I use AI tools</span>
+          <RevealHeading text="AI in my workflow." className="display-lg mb-5 text-white" />
           <p className="body-copy text-[#cccccc]">
-            I leverage a sophisticated AI stack as a force multiplier to bridge the gap between complex requirements
-            and production-ready code. By integrating agentic workflows (Antigravity, Cursor) and advanced RAG-based
-            research into my daily SDLC, I focus on higher-level architectural decisions while maintaining a 3x
-            velocity in implementation.
+            I use AI coding tools every day for drafting, debugging and research, so I can spend more time on
+            architecture. I review and test everything before it ships.
           </p>
         </motion.div>
 
@@ -91,7 +89,7 @@ export default function AIWorkflowsSection() {
             viewport={viewportOnce}
           >
             <h3 className="tagline mb-6 flex items-center gap-2.5 text-white">
-              <Bot className="h-5 w-5 text-[#2997ff]" /> Applied intelligence
+              <Bot className="h-5 w-5 text-[#2997ff]" /> Where it helps
             </h3>
 
             <motion.div
@@ -122,7 +120,7 @@ export default function AIWorkflowsSection() {
           >
             <SpotlightCard tone="dark" className="surface-card p-8" lift={false}>
               <h3 className="tagline mb-5 flex items-center gap-2.5 text-white">
-                <Zap className="h-5 w-5 text-[#2997ff]" /> The intelligence stack
+                <Zap className="h-5 w-5 text-[#2997ff]" /> Tools I use
               </h3>
 
               <motion.div

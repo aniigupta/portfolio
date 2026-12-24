@@ -45,7 +45,7 @@ export default function RevealHeading({ text, as = "h2", className, children, de
             <motion.span className="inline-block will-change-transform" variants={maskWord}>
               {word}
             </motion.span>
-            {index < words.length - 1 && <span className="inline-block w-[0.26em]" />}
+            {index < words.length - 1 && <span className="inline-block w-[0.26em]">&nbsp;</span>}
           </span>
         ))}
       </span>

@@ -7,11 +7,11 @@ import SpotlightCard from "./ui/SpotlightCard";
 
 export default function SkillsSection() {
   const categories = [
-    { label: "Frontend", icon: Layout, skills: ["React.js", "Next.js", "Angular", "Tailwind CSS", "Redux", "Zustand", "Zod", "Styled-Components", "Figma"] },
-    { label: "Backend", icon: Terminal, skills: ["Node.js", "Express.js", "FastAPI", "Strapi CMS", "REST APIs"] },
-    { label: "Languages", icon: Globe, skills: ["JavaScript", "TypeScript", "Python", "SQL", "C++"] },
-    { label: "Databases", icon: Database, skills: ["MongoDB", "PostgreSQL", "MySQL", "Supabase", "Firebase"] },
-    { label: "AI / LLM", icon: Brain, skills: ["AI API Integration", "Prompt Engineering", "LLM Automation Pipelines", "RAG Chatbots"] },
+    { label: "AI / LLM", icon: Brain, skills: ["OpenAI API", "Gemini API", "LangGraph", "LangChain", "RAG", "Prompt Engineering", "LLM Data Extraction"] },
+    { label: "Frontend & Mobile", icon: Layout, skills: ["React.js", "Next.js", "Angular", "Android", "Jetpack Compose", "Tailwind CSS", "Redux", "Zustand", "Zod", "Styled-Components", "Figma"] },
+    { label: "Backend", icon: Terminal, skills: ["FastAPI", "Node.js", "Express.js", "REST APIs", "Strapi CMS"] },
+    { label: "Languages", icon: Globe, skills: ["Python", "TypeScript", "JavaScript", "SQL", "Kotlin", "C++"] },
+    { label: "Databases", icon: Database, skills: ["PostgreSQL", "MongoDB", "MySQL", "Supabase", "Firebase"] },
     { label: "DevOps & Cloud", icon: Wrench, skills: ["Docker", "Contabo VPS", "Railway", "Render", "Git / GitHub", "Cloudinary", "CI/CD"] }
   ];
 
@@ -26,7 +26,7 @@ export default function SkillsSection() {
           viewport={viewportOnce}
         >
           <span className="eyebrow mb-3">Expertise</span>
-          <RevealHeading text="Technical arsenal." className="display-lg text-[#1d1d1f]" />
+          <RevealHeading text="Skills and tools." className="display-lg text-[#1d1d1f]" />
         </motion.div>
 
         <motion.div

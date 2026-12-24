@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
+import { SITE_URL } from "../lib/site";
 import "./globals.css";
 
 // SF Pro is proprietary: -apple-system resolves to it on Apple platforms,
@@ -21,42 +22,34 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Aniket Gupta",
-  url: "https://aniketgupta.vercel.app",
-  jobTitle: "Full Stack Developer & AI Engineer",
+  url: SITE_URL,
+  jobTitle: "AI Full Stack Engineer",
   alumniOf: "University School of Automation & Robotics (USAR), Delhi",
   sameAs: [
     "https://github.com/aniigupta",
-    "https://www.linkedin.com/in/aniket-gupta-564758226/"
+    "https://www.linkedin.com/in/aniketgupta1823/"
   ]
 };
 
 export const metadata: Metadata = {
-  title: "Aniket Gupta | Full Stack & AI Developer",
-  description: "Portfolio of Aniket Gupta, specializing in building high-performance web applications, SaaS architectures, and integrating AI data pipelines.",
-  keywords: ["Aniket Gupta", "Full Stack Developer", "Software Engineer", "Next.js Developer", "React", "AI Integrations", "MERN Stack", "Python Developer"],
+  metadataBase: new URL(SITE_URL),
+  title: "Aniket Gupta | AI Full Stack Engineer",
+  description: "AI full stack engineer in Delhi working in Python, FastAPI, React and Next.js. Built an LLM pipeline monitoring 10,000+ articles across all 50 US states.",
+  keywords: ["Aniket Gupta", "AI Engineer", "Full Stack Engineer", "Python Developer", "FastAPI", "LLM", "LangGraph", "React", "Next.js", "Android", "Kotlin", "IoT"],
   authors: [{ name: "Aniket Gupta" }],
   creator: "Aniket Gupta",
   openGraph: {
-    title: "Aniket Gupta | Full Stack & AI Developer",
-    description: "Building intelligent digital products and highly scalable Node.js/Next.js architectures.",
-    url: "https://aniketgupta.vercel.app",
+    title: "Aniket Gupta | AI Full Stack Engineer",
+    description: "I build AI products end to end with Python, FastAPI, React and LLMs.",
+    url: SITE_URL,
     siteName: "Aniket Gupta - Portfolio",
-    images: [
-      {
-        url: "https://aniketgupta.vercel.app/profile.png", 
-        width: 1200,
-        height: 630,
-        alt: "Aniket Gupta - Full Stack Developer",
-      },
-    ],
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Aniket Gupta | Software Engineer",
-    description: "Building intelligent digital products and scalable architectures.",
-    images: ["https://aniketgupta.vercel.app/profile.png"],
+    title: "Aniket Gupta | AI Full Stack Engineer",
+    description: "I build AI products end to end with Python, FastAPI, React and LLMs.",
   },
   robots: {
     index: true,
@@ -70,7 +63,7 @@ export const metadata: Metadata = {
     },
   },
   alternates: {
-    canonical: "https://aniketgupta.vercel.app",
+    canonical: SITE_URL,
   }
 };
 
