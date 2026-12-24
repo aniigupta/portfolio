@@ -1,14 +1,14 @@
 "use client";
 import { motion } from "framer-motion";
-import { Check, Globe, Zap } from "lucide-react";
+import { Check } from "lucide-react";
 import { fadeUp, riseIn, springSnappy, staggerContainer, viewportOnce } from "../lib/motion";
 import RevealHeading from "./ui/RevealHeading";
 import SpotlightCard from "./ui/SpotlightCard";
 import Magnetic from "./ui/Magnetic";
 
 export default function ProjectsSection() {
-  // Own products first, then the Android IoT apps developed at Anarish. Web
-  // platforms shipped at Anarish are in the experience timeline instead.
+  // Personal projects only. Company work at Anarish Innovations, including the
+  // Android app, belongs in the experience timeline instead.
   const builds: {
     name: string;
     subtitle: string;
@@ -46,32 +46,6 @@ export default function ProjectsSection() {
         "Mobile-first Tailwind UI on a reusable component architecture, scoring 90+ on Lighthouse."
       ],
       tags: ["MERN Stack", "TypeScript", "Next.js", "Redux", "Zustand", "Zod", "Stripe", "JWT"]
-    },
-    {
-      name: "Anarish IoT",
-      subtitle: "Smart appliance app for Android, developed at Anarish Innovations",
-      status: "Beta testing",
-      desc: "An Android app for controlling and servicing home appliances such as kitchen chimneys, fans, ACs, water purifiers and geysers. In beta testing, and submitted to Google Play for review.",
-      highlights: [
-        "Kotlin and Compose app with separate phone and tablet layouts, and a Room database for local data.",
-        "Bluetooth LE control for kitchen chimneys, field-tested on real units.",
-        "QR code product registration, schedules, geofence automation, and Alexa and Google Home account linking.",
-        "500+ unit tests, plus Crashlytics for crash reports."
-      ],
-      tags: ["Kotlin", "Android", "Kotlin Multiplatform", "Jetpack Compose", "Bluetooth LE", "Room", "Ktor", "Koin", "Firebase"]
-    },
-    {
-      name: "Smart Chimney Touch Panel",
-      subtitle: "Embedded Android app, developed at Anarish Innovations",
-      status: "In development",
-      desc: "The touch screen app that runs on a kitchen chimney and controls its fan, light and cleaning cycle. Rebuilt from an existing panel app.",
-      highlights: [
-        "Interface rebuilt in Kotlin and Jetpack Compose, with a kiosk mode for the appliance screen.",
-        "Direct UART link to the control board using 64-byte packets with checksums, retries and automatic reconnect.",
-        "Live gas, temperature and filter readings from the board.",
-        "MQTT remote control, with ESP8266 firmware and a small Node.js service."
-      ],
-      tags: ["Kotlin", "Android", "Jetpack Compose", "UART", "MQTT", "ESP8266", "Hilt", "Node.js"]
     }
   ];
 
@@ -87,9 +61,9 @@ export default function ProjectsSection() {
             viewport={viewportOnce}
           >
             <span className="eyebrow mb-3">Selected work</span>
-            <RevealHeading text="Products I have built." className="display-lg mb-4 text-[#1d1d1f]" />
+            <RevealHeading text="Products I built end to end." className="display-lg mb-4 text-[#1d1d1f]" />
             <p className="lead text-[#333333]">
-              AI and web platforms, and Android apps for smart appliances.
+              From database schema to deployment, including the APIs and the interface.
             </p>
           </motion.div>
 
@@ -159,46 +133,6 @@ export default function ProjectsSection() {
                 )}
                   </div>
                 )}
-              </SpotlightCard>
-            ))}
-          </motion.div>
-        </div>
-      </div>
-
-      {/* Building in public */}
-      <div className="tile tile-parchment">
-        <div className="tile-inner">
-          <motion.div
-            className="mb-10 text-center"
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={viewportOnce}
-          >
-            <span className="eyebrow mb-3">Building in public</span>
-            <RevealHeading text="Upcoming products." className="display-lg text-[#1d1d1f]" />
-          </motion.div>
-
-          <motion.div
-            className="grid gap-5 md:grid-cols-2"
-            variants={staggerContainer}
-            initial="hidden"
-            whileInView="visible"
-            viewport={viewportOnce}
-          >
-            {[
-              { name: "AI UI/UX Auditor", icon: Zap, desc: "Paste a URL and get a report on its UI/UX, SEO, accessibility and performance. Being built for Anarish.com with LangGraph, GPT-4 Vision, Playwright and Lighthouse.", status: "In Progress" },
-              { name: "TripCraft", icon: Globe, desc: "A trip planner that uses generative AI to build personal itineraries from map data and a budget.", status: "MVP" }
-            ].map((prod) => (
-              <SpotlightCard key={prod.name} variants={riseIn} className="surface-card p-8">
-                <div className="mb-7 flex items-start justify-between">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-[11px] bg-[#f5f5f7] text-[#1d1d1f]">
-                    <prod.icon className="h-5 w-5" />
-                  </div>
-                  <span className="chip cursor-default py-1.5 text-[12px]">{prod.status}</span>
-                </div>
-                <h3 className="tagline mb-2 text-[#1d1d1f]">{prod.name}</h3>
-                <p className="caption text-[#333333]">{prod.desc}</p>
               </SpotlightCard>
             ))}
           </motion.div>

@@ -15,7 +15,7 @@ const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 // Re-measure before changing these: visitors can check them with the link below.
 const SCORE = 90;
 const OTHER_SCORES = [
-  { label: "Accessibility", value: 96 },
+  { label: "Accessibility", value: 100 },
   { label: "Best practices", value: 100 },
   { label: "SEO", value: 100 },
 ];

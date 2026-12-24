@@ -15,7 +15,7 @@ type Experience = {
   period: string;
   tags: string[];
   points: string[];
-  shipped?: { name: string; summary: string; link: string }[];
+  shipped?: { name: string; summary: string; link?: string }[];
 };
 
 export default function AboutSection() {
@@ -28,8 +28,7 @@ export default function AboutSection() {
       points: [
         "Engineered and deployed 6+ scalable full-stack web applications using Next.js, Angular, React.js, Node.js, and Tailwind CSS, delivering pixel-perfect UI from Figma designs with 30% fewer design-QA revision cycles.",
         "Built a comprehensive IMS SaaS platform covering inventory tracking, RBAC, analytics dashboards, order workflows, billing, and reporting - cutting manual stock-tracking effort by 40% for 50+ end users.",
-        "Developing Anarish IoT, an Android app in Kotlin and Compose for controlling home appliances, with Bluetooth LE control and 500+ unit tests. Submitted to Google Play for review.",
-        "Rebuilt a kitchen chimney's Android touch panel app in Kotlin and Compose, talking to the control board over UART, with MQTT remote control.",
+        "Developing the company's Android IoT app in Kotlin and Compose, with separate phone and tablet layouts and 500+ unit tests.",
         "Developing the backend for a Project Management System (PMS) with Node.js and PostgreSQL, designing REST APIs for task tracking, team collaboration, project timelines, and role-based permissions.",
         "Architected and optimized PostgreSQL schemas and integrated Strapi CMS for dynamic content management, reducing content-update turnaround by 35% and improving query performance by 25%.",
         "Containerized applications with Docker and managed Railway deployments, cutting deploy time from 45 to 10 minutes; integrated Cloudinary for secure media handling and CDN delivery, cutting asset load time by 40%.",
@@ -50,6 +49,10 @@ export default function AboutSection() {
           name: "Ops Suite Global",
           summary: "Scalable operations suite on Next.js and Docker, built around modular micro-frontends with reliable Railway deployments.",
           link: "https://opssuite.global/"
+        },
+        {
+          name: "Anarish IoT",
+          summary: "Android app for controlling and servicing home appliances: Bluetooth LE control field-tested on real kitchen chimneys, QR code registration, schedules, geofence automation, and Alexa and Google Home linking. In beta testing, and submitted to Google Play for review."
         }
       ]
     },
@@ -172,20 +175,24 @@ export default function AboutSection() {
 
                   {job.shipped && (
                     <div className="mb-7 rounded-[11px] bg-[#f5f5f7] p-5">
-                      <h4 className="caption-strong mb-4 text-[#1d1d1f]">Platforms shipped in this role</h4>
+                      <h4 className="caption-strong mb-4 text-[#1d1d1f]">Company products I work on</h4>
                       <ul className="space-y-4">
                         {job.shipped.map((product) => (
                           <li key={product.name}>
-                            <a
-                              href={product.link}
-                              target="_blank"
-                              rel="noreferrer"
-                              aria-label={`View the live ${product.name} project`}
-                              className="caption-strong inline-flex items-center gap-1 text-[#0066cc] transition-opacity hover:opacity-75"
-                            >
-                              {product.name}
-                              <ArrowUpRight className="h-3.5 w-3.5" />
-                            </a>
+                            {product.link ? (
+                              <a
+                                href={product.link}
+                                target="_blank"
+                                rel="noreferrer"
+                                aria-label={`View the live ${product.name} project`}
+                                className="caption-strong inline-flex items-center gap-1 text-[#0066cc] transition-opacity hover:opacity-75"
+                              >
+                                {product.name}
+                                <ArrowUpRight className="h-3.5 w-3.5" />
+                              </a>
+                            ) : (
+                              <span className="caption-strong text-[#1d1d1f]">{product.name}</span>
+                            )}
                             <p className="caption mt-1 text-[#333333]">{product.summary}</p>
                           </li>
                         ))}
