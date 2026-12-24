@@ -24,9 +24,9 @@ export default function AboutSection() {
       title: "Full Stack Developer",
       company: "Anarish Innovations Pvt. Ltd.",
       period: "Feb 2026 - Present",
-      tags: ["Next.js", "Angular", "React.js", "Node.js", "PostgreSQL", "Kotlin", "Jetpack Compose", "Strapi CMS", "Docker", "Railway", "Cloudinary", "Tailwind CSS"],
+      tags: ["Next.js", "React.js", "Node.js", "PostgreSQL", "Kotlin", "Jetpack Compose", "Strapi CMS", "Docker", "Railway", "Cloudinary", "Tailwind CSS"],
       points: [
-        "Engineered and deployed 6+ scalable full-stack web applications using Next.js, Angular, React.js, Node.js, and Tailwind CSS, delivering pixel-perfect UI from Figma designs with 30% fewer design-QA revision cycles.",
+        "Engineered and deployed 6+ scalable full-stack web applications using Next.js, React.js, Node.js, and Tailwind CSS, delivering pixel-perfect UI from Figma designs with 30% fewer design-QA revision cycles.",
         "Built a comprehensive IMS SaaS platform covering inventory tracking, RBAC, analytics dashboards, order workflows, billing, and reporting - cutting manual stock-tracking effort by 40% for 50+ end users.",
         "Developing the company's Android IoT app in Kotlin and Compose, with separate phone and tablet layouts and 500+ unit tests.",
         "Developing the backend for a Project Management System (PMS) with Node.js and PostgreSQL, designing REST APIs for task tracking, team collaboration, project timelines, and role-based permissions.",

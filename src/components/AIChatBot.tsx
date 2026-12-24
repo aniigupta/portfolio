@@ -98,9 +98,9 @@ export default function AIChatBot() {
       } else if (lower.includes("experience") || lower.includes("work")) {
         botResponse = "Aniket works as a Full Stack Developer at Anarish Innovations, and previously built an LLM pipeline at Naarivo Creations that monitors 10,000+ articles across all 50 US states.";
       } else if (lower.includes("stack") || lower.includes("skills") || lower.includes("tech")) {
-        botResponse = "He works in Python and FastAPI, Node.js, PostgreSQL, React, Next.js and Angular. For AI he uses the OpenAI and Gemini APIs, LangGraph and LangChain. He builds Android apps in Kotlin, and he ships with Docker, Railway and Render.";
+        botResponse = "He works in Python and FastAPI, Node.js, PostgreSQL, React and Next.js. For AI he uses the OpenAI and Gemini APIs, LangGraph and LangChain. He builds Android apps in Kotlin, and he ships with Docker, Railway and Render.";
       } else if (lower.includes("project") || lower.includes("build")) {
-        botResponse = "He built AuraHRMS (an HR platform in FastAPI and Next.js with an AI policy assistant) and AtEats (a MERN food ordering platform with Stripe payments) end to end - see the Selected Work section. At Anarish he also shipped the IMS SaaS platform, Servitium CRM and Ops Suite Global, listed under Experience, and he develops the company's Android IoT app in Kotlin.";
+        botResponse = "He built AuraHRMS (an HR platform in FastAPI and Next.js with an AI policy assistant) and AtEats (a MERN food ordering platform with Stripe payments) end to end - see the Selected Work section. At Anarish he also shipped the IMS SaaS platform and the Servitium CRM and Ops Suite Global websites, listed under Experience, and he develops the company's Android IoT app in Kotlin.";
       } else if (lower.includes("hire") || lower.includes("contract") || lower.includes("freelance")) {
          botResponse = "He's currently open for new opportunities! You can book a 15-minute call using the button in the Contact Section, email aniiigupta23@gmail.com, or call +91 80762 06264.";
       }

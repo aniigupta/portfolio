@@ -8,7 +8,7 @@ import SpotlightCard from "./ui/SpotlightCard";
 export default function SkillsSection() {
   const categories = [
     { label: "AI / LLM", icon: Brain, skills: ["OpenAI API", "Gemini API", "LangGraph", "LangChain", "RAG", "Prompt Engineering", "LLM Data Extraction"] },
-    { label: "Frontend & Mobile", icon: Layout, skills: ["React.js", "Next.js", "Angular", "Android", "Jetpack Compose", "Tailwind CSS", "Redux", "Zustand", "Zod", "Styled-Components", "Figma"] },
+    { label: "Frontend & Mobile", icon: Layout, skills: ["React.js", "Next.js", "Android", "Jetpack Compose", "Tailwind CSS", "Redux", "Zustand", "Zod", "Styled-Components", "Figma"] },
     { label: "Backend", icon: Terminal, skills: ["FastAPI", "Node.js", "Express.js", "REST APIs", "Strapi CMS"] },
     { label: "Languages", icon: Globe, skills: ["Python", "TypeScript", "JavaScript", "SQL", "Kotlin", "C++"] },
     { label: "Databases", icon: Database, skills: ["PostgreSQL", "MongoDB", "MySQL", "Supabase", "Firebase"] },
