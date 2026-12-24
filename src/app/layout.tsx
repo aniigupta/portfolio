@@ -33,6 +33,8 @@ const jsonLd = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  // Proves site ownership to Google Search Console. Removing it ends the verification.
+  verification: { google: "n96sfZ4iDP4gg2vCqUFpTLPYcFv8rad5m9jueEfFGho" },
   title: "Aniket Gupta | AI Full Stack Engineer",
   description: "AI full stack engineer in Delhi working in Python, FastAPI, React and Next.js. Built an LLM pipeline monitoring 10,000+ articles across all 50 US states.",
   keywords: ["Aniket Gupta", "AI Engineer", "Full Stack Engineer", "Python Developer", "FastAPI", "LLM", "LangGraph", "React", "Next.js", "Android", "Kotlin", "IoT"],
